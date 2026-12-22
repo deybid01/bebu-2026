@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Story in Frames</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            ivory: '#FFFDF9',
+            blush: '#F4E4DF',
+            champagne: '#E8D6C8',
+            rosewood: '#9A6B66',
+            roseDark: '#7C4F4A',
+            ink: '#3F312E',
+            muted: '#7A6763',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            polaroid: '0 10px 28px -8px rgba(74, 59, 56, 0.14), 0 4px 10px -4px rgba(74, 59, 56, 0.08)',
+            note: '0 14px 36px -12px rgba(74, 59, 56, 0.16), 0 2px 6px rgba(74, 59, 56, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      background-image:
+        radial-gradient(rgba(154, 107, 102, 0.07) 1px, transparent 0),
+        radial-gradient(rgba(232, 214, 200, 0.35) 1.5px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #3F312E;
+      overflow-x: hidden;
+    }
+    .stationery-paper {
+      background-color: #FFFDF9;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 31px,
+        rgba(220, 202, 192, 0.45) 32px
+      );
+      line-height: 32px;
+    }
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 96px;
+      height: 24px;
+      background: rgba(240, 219, 210, 0.78);
+      border-left: 2px dashed rgba(255, 255, 255, 0.5);
+      border-right: 2px dashed rgba(255, 255, 255, 0.5);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+      z-index: 10;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-enter {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .polaroid-card {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+    }
+    .polaroid-card:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      box-shadow: 0 18px 36px -10px rgba(74, 59, 56, 0.22);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen relative selection:bg-blush selection:text-ink">
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ivory/90 border border-champagne/80 shadow-sm text-xs tracking-[0.2em] uppercase text-rosewood mb-6">
+        <span>&#9829;</span>
+        <span>A Digital Scrapbook</span>
+        <span>&#9829;</span>
+      </div>
+      <div id="hero-display">
+        <h1 id="hero-title" class="font-serif text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-tight mb-4">
+          Our Story in Frames
+        </h1>
+        <p id="hero-subtitle" class="font-serif italic text-lg sm:text-2xl text-muted leading-relaxed max-w-2xl mx-auto mb-6">
+          Every laugh, quiet morning, and unforgettable adventure we have shared—kept together in one warm little corner just for you.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="openNewAlbumModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-rosewood hover:bg-roseDark text-ivory text-sm font-medium shadow-md hover:shadow-lg transition-all active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            New Album
+          </button>
+          <button onclick="toggleHeroEdit(true)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-ivory hover:bg-blush/60 border border-champagne text-ink text-sm font-medium transition-all active:scale-95">
+            Edit Dedication
+          </button>
+        </div>
+      </div>
+
+      <div id="hero-edit-form" class="hidden bg-ivory rounded-2xl border border-champagne shadow-note p-5 sm:p-6 text-left max-w-xl mx-auto">
+        <label class="block text-xs uppercase tracking-widest text-rosewood font-medium mb-1">Scrapbook Title</label>
+        <input id="hero-title-input" type="text" class="w-full rounded-xl border border-champagne bg-cream/60 px-3.5 py-2.5 font-serif text-xl text-ink focus:outline-none focus:ring-2 focus:ring-rosewood/40 mb-4" />
+        <label class="block text-xs uppercase tracking-widest text-rosewood font-medium mb-1">Dedication Subtitle</label>
+        <textarea id="hero-subtitle-input" rows="3" class="w-full rounded-xl border border-champagne bg-cream/60 px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-rosewood/40 mb-4"></textarea>
+        <div class="flex justify-end gap-2">
+          <button onclick="toggleHeroEdit(false)" class="px-4 py-2 rounded-full text-sm text-muted hover:bg-blush/50 transition">Cancel</button>
+          <button onclick="saveHeroEdit()" class="px-5 py-2 rounded-full text-sm bg-rosewood hover:bg-roseDark text-ivory font-medium transition">Save Note</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex items-center justify-center gap-4 mb-10 sm:mb-12" aria-hidden="true">
+      <div class="h-px w-16 sm:w-28 bg-champagne"></div>
+      <span class="text-rosewood/60 text-xs tracking-[0.25em] uppercase font-medium" id="album-count-label">4 Albums</span>
+      <div class="h-px w-16 sm:w-28 bg-champagne"></div>
+    </div>
+
+    <main>
+      <div id="album-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-8 sm:gap-9"></div>
+      <div id="empty-albums-state" class="hidden text-center py-16 px-6 bg-ivory/70 rounded-3xl border border-dashed border-champagne max-w-md mx-auto">
+        <p class="font-serif text-2xl text-ink mb-2">No albums yet</p>
+        <p class="text-sm text-muted mb-5">Start your scrapbook by creating your very first memory album together.</p>
+        <button onclick="openNewAlbumModal()" class="px-5 py-2.5 rounded-full bg-rosewood text-ivory text-sm font-medium">+ Create First Album</button>
+      </div>
+    </main>
+
+    <footer class="mt-16 sm:mt-20 pt-8 border-t border-champagne/70 text-center text-xs text-muted">
+      <p class="font-hand text-xl text-rosewood mb-1">Forever &amp; always yours</p>
+      <p id="storage-status">Saved locally in IndexedDB.</p>
+    </footer>
+  </div>
+
+  <!-- FULL ALBUM VIEW MODAL -->
+  <div id="album-view-modal" class="fixed inset-0 z-40 hidden bg-ink/45 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="modal-enter max-w-5xl mx-auto my-4 sm:my-8 bg-cream rounded-3xl shadow-2xl border border-champagne overflow-hidden">
+      <div class="sticky top-0 z-20 flex items-center justify-between gap-3 px-5 sm:px-8 py-4 bg-ivory/95 backdrop-blur border-b border-champagne/80">
+        <button onclick="closeAlbumView()" class="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-rosewood transition">
+          &larr; All Albums
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleAlbumEdit(true)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blush/70 hover:bg-blush text-ink text-xs sm:text-sm font-medium transition">
+            Edit Album
+          </button>
+          <button onclick="openAddPhotoModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rosewood hover:bg-roseDark text-ivory text-xs sm:text-sm font-medium transition">
+            + Add Photo
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-8 lg:p-10">
+        <div id="album-header-display" class="mb-10">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <p id="view-album-date" class="text-xs uppercase tracking-[0.2em] text-rosewood font-medium mb-2"></p>
+            <h2 id="view-album-title" class="font-serif text-3xl sm:text-5xl font-semibold text-ink mb-2"></h2>
+            <p id="view-album-meta" class="text-xs text-muted"></p>
+          </div>
+          <div class="relative max-w-2xl mx-auto mt-6">
+            <div class="washi-tape"></div>
+            <div class="stationery-paper rounded-2xl border border-champagne shadow-note px-6 sm:px-9 py-7 sm:py-8">
+              <div class="text-xs uppercase tracking-[0.2em] text-rosewood/80 font-medium mb-1">A note for this album</div>
+              <p id="view-album-message" class="font-hand text-2xl sm:text-[1.7rem] text-ink whitespace-pre-line leading-8"></p>
+            </div>
+          </div>
+        </div>
+
+        <div id="album-edit-form" class="hidden max-w-2xl mx-auto mb-10 bg-ivory rounded-2xl border border-champagne shadow-note p-6">
+          <h3 class="font-serif text-2xl font-semibold text-ink mb-4">Edit Album Details</h3>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs uppercase tracking-widest text-rosewood font-medium mb-1">Album Title</label>
+              <input id="edit-album-title" type="text" class="w-full rounded-xl border border-champagne bg-cream/60 px-3.5 py-2 text-ink" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-widest text-rosewood font-medium mb-1">Date / Subtitle</label>
+              <input id="edit-album-date" type="text" class="w-full rounded-xl border border-champagne bg-cream/60 px-3.5 py-2 text-ink" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-widest text-rosewood font-medium mb-1">Heartfelt Message</label>
+              <textarea id="edit-album-message" rows="5" class="w-full rounded-xl border border-champagne bg-cream/60 px-3.5 py-2 font-hand text-xl text-ink"></textarea>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-6 pt-4 border-t border-champagne/60">
+            <button onclick="confirmDeleteAlbum()" class="text-xs text-roseDark hover:underline font-medium">Delete this album</button>
+            <div class="flex gap-2">
+              <button onclick="toggleAlbumEdit(false)" class="px-4 py-2 rounded-full text-sm text-muted hover:bg-blush/50 transition">Cancel</button>
+              <button onclick="saveAlbumEdit()" class="px-5 py-2 rounded-full text-sm bg-rosewood hover:bg-roseDark text-ivory font-medium transition">Save Changes</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="font-serif text-2xl font-medium text-ink">Captured Moments</h3>
+            <span id="view-photo-count-badge" class="text-xs px-3 py-1 rounded-full bg-blush/70 text-ink font-medium"></span>
+          </div>
+          <div id="album-photos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+          <div id="empty-photos-state" class="hidden text-center py-14 px-6 bg-ivory/80 rounded-2xl border border-dashed border-champagne">
+            <p class="font-serif text-xl text-ink mb-1">This album is waiting for its first photo</p>
+            <p class="text-sm text-muted mb-4">Add a favorite picture from your device or paste an image link.</p>
+            <button onclick="openAddPhotoModal()" class="px-5 py-2 rounded-full bg-rosewood text-ivory text-sm font-medium">+ Add a Photo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE NEW ALBUM MODAL -->
+  <div id="new-album-modal" class="fixed inset-0 z-50 hidden bg-ink/45 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+    <div class="modal-enter w-full max-w-lg bg-ivory rounded-3xl border border-champagne shadow-2xl p-6 sm:p-7">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Create New Album</h3>
+        <button onclick="closeNewAlbumModal()" class="p-1.5 rounded-full hover:bg-blush/60 text-muted transition">&times;</button>
+      </div>
+      <form id="new-album-form" onsubmit="handleCreateAlbum(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-rosewood font-medium mb-1">Album Title *</label>
+          <input id="new-album-title" required placeholder="e.g., Sunset Beach Trip" class="w-full rounded-xl border border-champagne bg-cream/60 px-3.5 py-2.5 text-sm text-ink" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-rosewood font-medium mb-1">Date or Subtitle</label>
+          <input id="new-album-date" placeholder="e.g., August 2026" class="w-full rounded-xl border border-champagne bg-cream/60 px-3.5 py-2.5 text-sm text-ink" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-rosewood font-medium mb-1">Cover Photo (Upload or Preset Theme)</label>
+          <input id="new-album-file" type="file" accept="image/*" class="w-full text-xs text-muted file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-blush file:text-ink file:font-medium cursor-pointer mb-2" />
+          <div class="grid grid-cols-4 gap-2" id="cover-theme-picker">
+            <button type="button" onclick="selectPresetTheme('sunset')" data-theme="sunset" class="theme-btn h-10 rounded-lg border-2 border-rosewood" style="background: linear-gradient(135deg, #F6D2C5, #C98982);"></button>
+            <button type="button" onclick="selectPresetTheme('lavender')" data-theme="lavender" class="theme-btn h-10 rounded-lg border-2 border-transparent" style="background: linear-gradient(135deg, #E5DDF0, #B59FC4);"></button>
+            <button type="button" onclick="selectPresetTheme('sage')" data-theme="sage" class="theme-btn h-10 rounded-lg border-2 border-transparent" style="background: linear-gradient(135deg, #DCE7DC, #8FA992);"></button>
+            <button type="button" onclick="selectPresetTheme('champagne')" data-theme="champagne" class="theme-btn h-10 rounded-lg border-2 border-transparent" style="background: linear-gradient(135deg, #F3E5D0, #C7A47E);"></button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-rosewood font-medium mb-1">Message Written on the Album *</label>
+          <textarea id="new-album-message" required rows="4" placeholder="Write something heartfelt for this album..." class="w-full rounded-xl border border-champagne bg-cream/60 px-3.5 py-2.5 font-hand text-xl text-ink"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeNewAlbumModal()" class="px-4 py-2.5 rounded-full text-sm text-muted hover:bg-blush/50 transition">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full text-sm bg-rosewood hover:bg-roseDark text-ivory font-medium shadow transition">Create Album</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD PHOTO MODAL -->
+  <div id="add-photo-modal" class="fixed inset-0 z-50 hidden bg-ink/45 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+    <div class="modal-enter w-full max-w-md bg-ivory rounded-3xl border border-champagne shadow-2xl p-6 sm:p-7">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serif text-2xl font-semibold text-ink">Add a Photo</h3>
+        <button onclick="closeAddPhotoModal()" class="p-1.5 rounded-full hover:bg-blush/60 text-muted transition">&times;</button>
+      </div>
+      <form id="add-photo-form" onsubmit="handleAddPhoto(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-rosewood font-medium mb-1">Upload from Device</label>
+          <input id="photo-file-input" type="file" accept="image/*" class="w-full text-xs text-muted file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-blush file:text-ink file:font-medium cursor-pointer" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-rosewood font-medium mb-1">Image URL (or relative path like photos/pic.jpg)</label>
+          <input id="photo-url-input" type="text" placeholder="photos/pic.jpg or https://..." class="w-full rounded-xl border border-champagne bg-cream/60 px-3.5 py-2.5 text-sm text-ink" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-rosewood font-medium mb-1">Caption (optional)</label>
+          <input id="photo-caption-input" type="text" placeholder="What happened in this moment?" class="w-full rounded-xl border border-champagne bg-cream/60 px-3.5 py-2.5 font-hand text-xl text-ink" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddPhotoModal()" class="px-4 py-2 rounded-full text-sm text-muted hover:bg-blush/50 transition">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-sm bg-rosewood hover:bg-roseDark text-ivory font-medium transition">Add Memory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-ink/90 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8">
+    <button onclick="closeLightbox()" class="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 rounded-full bg-ivory/15 hover:bg-ivory/25 text-ivory transition">&times;</button>
+    <div class="relative w-full max-w-4xl flex items-center justify-center">
+      <button onclick="navigateLightbox(-1)" class="absolute left-0 sm:-left-14 z-10 p-2.5 sm:p-3 rounded-full bg-ivory/15 hover:bg-ivory/30 text-ivory transition">&lsaquo;</button>
+      <div class="bg-ivory p-3 sm:p-4 pb-6 sm:pb-8 rounded-lg shadow-2xl max-h-[82vh] flex flex-col items-center">
+        <img id="lightbox-img" src="" alt="Scrapbook memory" class="max-h-[62vh] sm:max-h-[66vh] w-auto object-contain rounded" />
+        <p id="lightbox-caption" class="font-hand text-2xl sm:text-3xl text-ink mt-3 text-center px-2"></p>
+        <p id="lightbox-counter" class="text-xs text-muted mt-1"></p>
+      </div>
+      <button onclick="navigateLightbox(1)" class="absolute right-0 sm:-right-14 z-10 p-2.5 sm:p-3 rounded-full bg-ivory/15 hover:bg-ivory/30 text-ivory transition">&rsaquo;</button>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div id="confirm-modal" class="fixed inset-0 z-[60] hidden bg-ink/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-enter bg-ivory rounded-2xl border border-champagne shadow-2xl p-6 max-w-sm w-full text-center">
+      <h4 id="confirm-title" class="font-serif text-2xl font-semibold text-ink mb-2">Are you sure?</h4>
+      <p id="confirm-text" class="text-sm text-muted mb-6"></p>
+      <div class="flex justify-center gap-3">
+        <button onclick="closeConfirmModal()" class="px-5 py-2 rounded-full text-sm text-muted hover:bg-blush/50 transition">Cancel</button>
+        <button id="confirm-action-btn" class="px-5 py-2 rounded-full text-sm bg-roseDark hover:bg-ink text-ivory font-medium transition">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-ink text-ivory px-5 py-2.5 rounded-full shadow-lg text-sm font-medium">
+    Saved!
+  </div>
+
+  <script>
+    const DB_NAME = 'OurStoryScrapbookDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'state';
+    const STATE_KEY = 'scrapbook_state';
+    const LEGACY_STORAGE_KEY = 'our_story_frames_scrapbook_v1';
+
+    function uid(prefix = 'id') {
+      if (crypto && typeof crypto.randomUUID === 'function') return prefix + '-' + crypto.randomUUID();
+      return prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    }
+
+    function makeArtSVG(bg1, bg2, iconType, label) {
+      let motif = '';
+      if (iconType === 'compass') {
+        motif = `<circle cx="300" cy="200" r="62" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2.5"/><path d="M300 148 L314 200 L300 252 L286 200 Z" fill="rgba(255,255,255,0.85)"/><circle cx="300" cy="200" r="6" fill="${bg2}"/>`;
+      } else if (iconType === 'coffee') {
+        motif = `<rect x="255" y="175" width="80" height="58" rx="14" fill="rgba(255,255,255,0.85)"/><path d="M335 188 C362 188 362 220 335 220" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="6"/>`;
+      } else if (iconType === 'moon') {
+        motif = `<path d="M318 145 A55 55 0 1 0 355 232 A44 44 0 1 1 318 145 Z" fill="rgba(255,255,255,0.9)"/>`;
+      } else {
+        motif = `<path d="M300 245 C245 205 228 170 250 148 C268 130 292 140 300 158 C308 140 332 130 350 148 C372 170 355 205 300 245 Z" fill="rgba(255,255,255,0.88)"/>`;
+      }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="600" height="420" fill="url(#g)"/>${motif}<text x="300" y="315" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="22" fill="rgba(255,255,255,0.92)">${label}</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const PRESET_COVERS = {
+      sunset: () => makeArtSVG('#F2CFC4', '#C4847E', 'heart', 'Sweet Memories'),
+      lavender: () => makeArtSVG('#E2D9EE', '#A992BC', 'moon', 'Quiet Nights'),
+      sage: () => makeArtSVG('#DAE6DA', '#8AA68E', 'compass', 'Our Adventures'),
+      champagne: () => makeArtSVG('#F2E3CE', '#C4A07A', 'coffee', 'Cozy Moments'),
+    };
+
+    const DEFAULT_STATE = {
+      heroTitle: 'Our Story in Frames',
+      heroSubtitle: 'Every laugh, quiet morning, and unforgettable adventure we have shared—kept together in one warm little corner just for you.',
+      albums: [
+        {
+          id: 'alb-1',
+          title: 'Bebu',
+          date: 'To the girl I love the most',
+          cover: './photos/bebu.png',
+          message: 'Hi Bebu,\n\nGusto ko simulan itong letter ko sayo sa isang salamat. Salamat kasi dumating ka sa buhay ko. Salamat kasi ikaw yung tao na binigay Niya sa akin. Thank you kasi minahal mo ako nang buong-buo at walang pag-aalinlangan. Thank you for always staying sa tabi ko kahit napakahirap na ng nangyayari sa atin. Thank you for being patient and understanding sa lahat ng bagay. \n\nThank you, Bebu, kasi kahit nagsimula tayo sa ganoong bagay, you still accepted us and loved me. Thank you kasi pinapasok mo ako sa pamilya mo at tinanggap ako nang buong-buo. Thank you, Bebu, sa mga ginagawa mo for me—sa pag-aalaga, pagpapaalala, at sa pag-help sa akin sa mga bagay na nahihirapan ako. Thank you sa pagkumpleto sa buhay ko, Bebu. \n\nHindi ko alam kung paano ko susuklian lahat ng ginawa mo sa akin, kaya lahat ng kaya kong gawin ay ginagawa ko kasi sobrang swerte ko sayo. Sobrang bihira sa babae na tutulungan akong maging better version ng sarili ko at tuturuan akong paano magmahal nang tama. Sobrang thankful ako sa existence mo, Bebu. Sobrang salamat sa buhay mo. \n\nSorry, Bebu, if madalas tayo nag-aaway. Sorry kung madalas ako nagkaka-error sa relationship natin, pero gagawin ko po lahat para mahalin ka nang tama—the way you deserve. I know magkakamali ako nang paulit-ulit, pero I promise you na hindi ako magsasawa mag-try at ayusin ang sarili ko at tayo. Gusto ko lang i-promise sayo na hinding-hindi ako magsasawa na mahalin ka, suyuin ka, intindihin ka, at paulit-ulit na mag-try na ayusin ang relasyon natin. \n\nSobrang thankful ako kasi sinagot mo ako. Hindi man kita nung araw na iyon ang saya ko, gabi-gabi ko binabasa yung letter mo sakin, and every time na binabasa ko yon, naiiyak ako at nagpapasalamat na minahal mo ako nang ganito. Hinding-hindi kita iiwan, Bebu, ha? Andito lang ako always—nag-aantay, umaalalay, at nag-aalaga sa Bebu ko.\n\nTo many more years and decades for us, my Bebu. Merry Christmas po, and sa susunod magkasama na tayo sa Pasko. \n\n PS. Paalala lang ulit, my Bebu, papakasalan pa kita. I love you, my Bebuu! Mahal na mahal kita Cyrell, Sai, Psy, Kyrela, at lahat ng version mo. Buong-buo kitang minamahal. I love you! \n\nForever yours, \nDavid \n2026-12-25',
+          photos: [
+            {url: './photos/bebu/1.jpg'},
+            {url: './photos/bebu/2.jpg'},
+            {url: './photos/bebu/3.jpg'},
+            {url: './photos/bebu/4.jpg'},
+            {url: './photos/bebu/5.jpg'},
+            {url: './photos/bebu/6.jpg'},
+            {url: './photos/bebu/7.jpg'},
+            {url: './photos/bebu/8.jpg'},
+            {url: './photos/bebu/9.jpg'},
+            {url: './photos/bebu/10.jpg'},
+            {url: './photos/bebu/11.jpg'},
+            {url: './photos/bebu/12.jpg'},
+            {url: './photos/bebu/13.jpg'},
+            {url: './photos/bebu/14.jpg'},
+            {url: './photos/bebu/15.jpg'},
+            {url: './photos/bebu/16.jpg'},
+            {url: './photos/bebu/17.jpg'},
+            {url: './photos/bebu/18.jpg'},
+            {url: './photos/bebu/19.jpg'},
+            {url: './photos/bebu/20.jpg'},
+          ]
+        },
+        {
+          id: 'alb-2',
+          title: 'Wealth Tea',
+          date: 'Sipping away the stress, one cup at a time',
+          cover: './photos/wealth.png',
+          message: 'Hi Bebu,\nI still remember the day na umalis tayo kasi walang kuryente sa inyo—It started as a simple escape from the heat and work stress became one of my favorite memories with you. Moments like this mean the world to me, just sitting beside you, slowing down, and talking about life. No matter how stressful things get, everywhere feels like home as long as I’m with you.',
+          photos: [
+            {url: './photos/wealth/5.jpg'},
+            {url: './photos/wealth/8.jpg'},
+            {url: './photos/wealth/9.jpg'},
+            {url: './photos/wealth/2.jpg'},
+           {url: './photos/wealth/6.jpg'},
+            {url: './photos/wealth/3.jpg'},
+]
+        },
+        {
+          id: 'alb-3',
+          title: 'Angels x Dunkin',
+          date: 'A little sweet, a little savory, a lot of love',
+          cover: './photos/dunkin.png',
+          message: 'Hi Bebu,\nDo you remember this day when we were supposed to watch a game, pero hindi natin alam na bukas pa pala siya? It may have been an epic fail, pero we still managed to hang out and enjoy each others company—going to the derma, eating good food, and having a late-night coffee date.',
+          photos: [
+            {url: './photos/dunkin/1.jpg'},
+            {url: './photos/dunkin/6.jpg'},
+            {url: './photos/dunkin/2.jpg'},
+            {url: './photos/dunkin/4.jpg'},
+           {url: './photos/dunkin/3.jpg'},
+            {url: './photos/dunkin/7.jpg'},
+          ]
+        },
+        {
+          id: 'alb-4',
+          title: 'Elsewhere',
+          date: 'A little escape to Elsewhere',
+          cover: './photos/elsewhere.png',
+          message: 'Hi Bebu,\nDo you still remember this date when we went to that cafe in Taft? It was the first time I saw your face light up because of the sticker store inside. Watching you enjoy the things you love while we just talked about life is one of my favorite memories with you.',
+          photos: [
+            {url: './photos/elsewhere/1.jpg'},
+            {url: './photos/elsewhere/6.jpg'},
+            {url: './photos/elsewhere/2.jpg'},
+            {url: './photos/elsewhere/3.jpg'},
+           {url: './photos/elsewhere/5.jpg'},
+            {url: './photos/elsewhere/4.jpg'},
+          ]
+        },
+        {
+          id: 'alb-5',
+          title: 'Cubao Expo',
+          date: 'Old alleys, new memories',
+          cover: './photos/expo.png',
+          message: 'Hi Bebu,\nIto yung araw na galing ka kina Rose—the first time na nag-ikot tayo sa Cubao. I know hindi pa natutuloy yung plans natin to drink here, pero mag-set tayo and ituloy natin yung Expo date natin, ha?',
+          photos: [
+            {url: './photos/expo/1.jpg'},
+            {url: './photos/expo/6.jpg'},
+            {url: './photos/expo/2.jpg'},
+            {url: './photos/expo/4.jpg'},
+           {url: './photos/expo/3.jpg'},
+            {url: './photos/expo/5.jpg'},
+          ]
+        },
+        {
+          id: 'alb-6',
+          title: 'Manila Ventures',
+          date: 'Old Manila, green escapes, and endless walks',
+          cover: './photos/manila.png',
+          message: 'Hi Bebu,\nI remember na isa ito sa pinakamahabang alis natin. We started sa Baclaran Church, and this is also the first time I said I love you sa iyo sa simbahan. This is also the time na nagkaroon tayo ng mahabang usap sa may Pasig River at nag-ikot sa Intramuros. Ito man yung pinakanakakapagod na araw, ito rin ay isa sa pinakamasayang araw na meron tayo.',
+          photos: [
+            {url: './photos/manila/2.jpg'},
+            {url: './photos/manila/1.jpg'},
+            {url: './photos/manila/3.jpg'},
+            {url: './photos/manila/4.jpg'},
+           {url: './photos/manila/6.jpg'},
+            {url: './photos/manila/5.jpg'},
+          ]
+        },
+        {
+          id: 'alb-7',
+          title: 'Makers Festa',
+          date: 'Art, crafts, and my favorite person',
+          cover: './photos/makers.png',
+          message: 'Hi Bebu,\nI remember this day na first time natin mag-matchy fits. This is also the time na nakita ko kung gaano ka kasaya sa hobby mo, and how enjoyable it is na makasama ka dito. I am so happy na nasasamahan kita at sinasama mo ako sa mga events na ganito.',
+          photos: [
+            {url: './photos/makers/1.jpg'},
+            {url: './photos/makers/3.jpg'},
+            {url: './photos/makers/4.jpg'},
+            {url: './photos/makers/5.jpg'},
+           {url: './photos/makers/7.jpg'},
+            {url: './photos/makers/6.jpg'},
+          ]
+        },
+        {
+          id: 'alb-8',
+          title: 'TCM',
+          date: 'Local art, cute finds, and us',
+          cover: './photos/manila.png',
+          message: 'Hi Bebu,\nThis is a very special day for us—this is the day na I asked you if pwede kita ligawan. I still remember paano ka kabahan at hindi mapakali kasi kinakabahan ka sa letter ko. This is one of those moments na babalik-balikan ko pa lagi.',
+          photos: [
+            {url: './photos/tcm/1.jpg'},
+            {url: './photos/tcm/2.jpg'},
+            {url: './photos/tcm/3.jpg'},
+            {url: './photos/tcm/4.jpg'},
+           {url: './photos/tcm/5.jpg'},
+            {url: './photos/tcm/6.jpg'},
+          ]
+        },
+      ]
+    };
+
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let activeAlbumId = null;
+    let lightboxIndex = 0;
+    let selectedPresetTheme = 'sunset';
+    let confirmCallback = null;
+
+    async function loadState() {
+      try {
+        const saved = await idbGet(STATE_KEY);
+        if (saved && Array.isArray(saved.albums)) return saved;
+        const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacy) {
+          const parsed = JSON.parse(legacy);
+          if (parsed && Array.isArray(parsed.albums)) {
+            await idbSet(STATE_KEY, parsed);
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('Storage load fallback:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    async function saveState() {
+      try {
+        await idbSet(STATE_KEY, appState);
+        document.getElementById('storage-status').textContent = 'Saved locally in IndexedDB.';
+      } catch (e) {
+        showToast('Could not save photo — check browser storage');
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-4'), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderHero() {
+      document.getElementById('hero-title').textContent = appState.heroTitle;
+      document.getElementById('hero-subtitle').textContent = appState.heroSubtitle;
+    }
+
+    function toggleHeroEdit(show) {
+      document.getElementById('hero-display').classList.toggle('hidden', show);
+      document.getElementById('hero-edit-form').classList.toggle('hidden', !show);
+      if (show) {
+        document.getElementById('hero-title-input').value = appState.heroTitle;
+        document.getElementById('hero-subtitle-input').value = appState.heroSubtitle;
+      }
+    }
+
+    async function saveHeroEdit() {
+      const title = document.getElementById('hero-title-input').value.trim();
+      const subtitle = document.getElementById('hero-subtitle-input').value.trim();
+      if (title) appState.heroTitle = title;
+      if (subtitle) appState.heroSubtitle = subtitle;
+      await saveState();
+      renderHero();
+      toggleHeroEdit(false);
+      showToast('Dedication updated');
+    }
+
+    function renderAlbums() {
+      const grid = document.getElementById('album-grid');
+      const empty = document.getElementById('empty-albums-state');
+      const countLabel = document.getElementById('album-count-label');
+      const n = appState.albums.length;
+      countLabel.textContent = `${n} ${n === 1 ? 'Album' : 'Albums'}`;
+      if (n === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      const tilts = ['-1.2deg', '1deg', '-0.8deg', '1.4deg'];
+      grid.innerHTML = appState.albums.map((album, idx) => {
+        const tilt = tilts[idx % tilts.length];
+        const photoCount = album.photos.length;
+        const preview = album.message.length > 92 ? album.message.slice(0, 92).trim() + '…' : album.message;
+        return `
+          <article onclick="openAlbumView('${album.id}')" style="transform: rotate(${tilt});" class="polaroid-card group cursor-pointer bg-ivory p-3.5 pb-5 rounded-xl border border-champagne/80 shadow-polaroid flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-lg bg-blush/40 mb-4">
+              <img src="${escapeHtml(album.cover)}" alt="${escapeHtml(album.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-ivory/90 backdrop-blur text-[11px] font-medium text-ink shadow-sm">${photoCount} ${photoCount === 1 ? 'photo' : 'photos'}</span>
+            </div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-rosewood font-medium mb-1">${escapeHtml(album.date || 'Memories')}</p>
+            <h3 class="font-serif text-2xl font-semibold text-ink leading-snug mb-2 group-hover:text-roseDark transition-colors">${escapeHtml(album.title)}</h3>
+            <p class="font-hand text-lg text-muted leading-snug mt-auto line-clamp-3">"${escapeHtml(preview)}"</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openAlbumView(id) {
+      activeAlbumId = id;
+      toggleAlbumEdit(false);
+      renderActiveAlbum();
+      document.getElementById('album-view-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeAlbumView() {
+      activeAlbumId = null;
+      document.getElementById('album-view-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      renderAlbums();
+    }
+
+    function getActiveAlbum() {
+      return appState.albums.find(a => a.id === activeAlbumId);
+    }
+
+    function renderActiveAlbum() {
+      const album = getActiveAlbum();
+      if (!album) return;
+      document.getElementById('view-album-title').textContent = album.title;
+      document.getElementById('view-album-date').textContent = album.date || 'Cherished Memories';
+      const count = album.photos.length;
+      document.getElementById('view-album-meta').textContent = `${count} ${count === 1 ? 'captured moment' : 'captured moments'}`;
+      document.getElementById('view-photo-count-badge').textContent = `${count} ${count === 1 ? 'Photo' : 'Photos'}`;
+      document.getElementById('view-album-message').textContent = album.message;
+      const grid = document.getElementById('album-photos-grid');
+      const empty = document.getElementById('empty-photos-state');
+      if (count === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = album.photos.map((photo, idx) => `
+        <div class="group relative bg-ivory p-3 pb-4 rounded-xl border border-champagne/80 shadow-polaroid hover:-translate-y-1 transition-all duration-300">
+          <div onclick="openLightbox(${idx})" class="cursor-pointer aspect-[4/3] overflow-hidden rounded-lg bg-blush/30 mb-3">
+            <img src="${escapeHtml(photo.url)}" alt="${escapeHtml(photo.caption || 'Memory')}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="flex items-start justify-between gap-2 px-1">
+            <p class="font-hand text-xl text-ink leading-snug">${escapeHtml(photo.caption || '')}</p>
+            <button onclick="confirmDeletePhoto('${photo.id}')" title="Delete photo" class="opacity-70 sm:opacity-0 group-hover:opacity-100 p-1.5 rounded-full hover:bg-blush text-roseDark transition">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleAlbumEdit(show) {
+      document.getElementById('album-header-display').classList.toggle('hidden', show);
+      document.getElementById('album-edit-form').classList.toggle('hidden', !show);
+      if (show) {
+        const album = getActiveAlbum();
+        if (!album) return;
+        document.getElementById('edit-album-title').value = album.title;
+        document.getElementById('edit-album-date').value = album.date || '';
+        document.getElementById('edit-album-message').value = album.message;
+      }
+    }
+
+    async function saveAlbumEdit() {
+      const album = getActiveAlbum();
+      if (!album) return;
+      const title = document.getElementById('edit-album-title').value.trim();
+      if (!title) return showToast('Album title cannot be empty');
+      album.title = title;
+      album.date = document.getElementById('edit-album-date').value.trim();
+      album.message = document.getElementById('edit-album-message').value.trim();
+      await saveState();
+      renderActiveAlbum();
+      toggleAlbumEdit(false);
+      showToast('Album updated');
+    }
+
+    function openConfirmModal(title, text, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-text').textContent = text;
+      confirmCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirm-action-btn').addEventListener('click', async () => {
+      if (typeof confirmCallback === 'function') await confirmCallback();
+      closeConfirmModal();
+    });
+
+    function confirmDeleteAlbum() {
+      const album = getActiveAlbum();
+      if (!album) return;
+      openConfirmModal('Delete Album?', `Remove "${album.title}" and all its photos?`, async () => {
+        appState.albums = appState.albums.filter(a => a.id !== album.id);
+        await saveState();
+        closeAlbumView();
+        showToast('Album deleted');
+      });
+    }
+
+    function confirmDeletePhoto(photoId) {
+      const album = getActiveAlbum();
+      if (!album) return;
+      openConfirmModal('Remove Photo?', 'This photo will be removed from this album.', async () => {
+        album.photos = album.photos.filter(p => p.id !== photoId);
+        await saveState();
+        renderActiveAlbum();
+        showToast('Photo removed');
+      });
+    }
+
+    function openNewAlbumModal() {
+      document.getElementById('new-album-form').reset();
+      selectPresetTheme('sunset');
+      document.getElementById('new-album-modal').classList.remove('hidden');
+    }
+
+    function closeNewAlbumModal() {
+      document.getElementById('new-album-modal').classList.add('hidden');
+    }
+
+    function selectPresetTheme(theme) {
+      selectedPresetTheme = theme;
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('border-rosewood', btn.dataset.theme === theme);
+        btn.classList.toggle('border-transparent', btn.dataset.theme !== theme);
+      });
+    }
+
+    async function handleCreateAlbum(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-album-title').value.trim();
+      const date = document.getElementById('new-album-date').value.trim() || 'Special Memories';
+      const message = document.getElementById('new-album-message').value.trim();
+      const fileInput = document.getElementById('new-album-file');
+      let coverUrl = PRESET_COVERS[selectedPresetTheme]();
+      if (fileInput.files && fileInput.files[0]) {
+        coverUrl = await compressImageFile(fileInput.files[0]);
+      }
+      appState.albums.unshift({ id: uid('alb'), title, date, cover: coverUrl, message, photos: [] });
+      await saveState();
+      renderAlbums();
+      closeNewAlbumModal();
+      showToast('New album created!');
+    }
+
+    function openAddPhotoModal() {
+      document.getElementById('add-photo-form').reset();
+      document.getElementById('add-photo-modal').classList.remove('hidden');
+    }
+
+    function closeAddPhotoModal() {
+      document.getElementById('add-photo-modal').classList.add('hidden');
+    }
+
+    async function handleAddPhoto(e) {
+      e.preventDefault();
+      const album = getActiveAlbum();
+      if (!album) return;
+      const fileInput = document.getElementById('photo-file-input');
+      const urlInput = document.getElementById('photo-url-input').value.trim();
+      const caption = document.getElementById('photo-caption-input').value.trim();
+      let imgUrl = '';
+      if (fileInput.files && fileInput.files[0]) {
+        imgUrl = await compressImageFile(fileInput.files[0]);
+      } else if (urlInput) {
+        imgUrl = urlInput;
+      } else {
+        return showToast('Please upload a file or enter a photo path/URL');
+      }
+      album.photos.push({ id: uid('p'), url: imgUrl, caption });
+      await saveState();
+      renderActiveAlbum();
+      closeAddPhotoModal();
+      showToast('Photo added to album');
+    }
+
+    function openLightbox(index) {
+      const album = getActiveAlbum();
+      if (!album || !album.photos.length) return;
+      lightboxIndex = index;
+      updateLightbox();
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    function navigateLightbox(dir) {
+      const album = getActiveAlbum();
+      if (!album || !album.photos.length) return;
+      lightboxIndex = (lightboxIndex + dir + album.photos.length) % album.photos.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const album = getActiveAlbum();
+      const photo = album.photos[lightboxIndex];
+      document.getElementById('lightbox-img').src = photo.url;
+      document.getElementById('lightbox-caption').textContent = photo.caption || '';
+      document.getElementById('lightbox-counter').textContent = `${lightboxIndex + 1} / ${album.photos.length}`;
+    }
+
+    (async function init() {
+      appState = await loadState();
+      renderHero();
+      renderAlbums();
+    })();
+  </script>
+</body>
+</html>
